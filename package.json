@@ -1,6 +1,6 @@
 {
-  "name": "etebase",
-  "version": "0.44.3",
+  "name": "@ciphwren/etebase",
+  "version": "0.44.4",
   "description": "Etebase TypeScript API for the web and node",
   "type": "commonjs",
   "main": "dist/lib-cjs/Etebase.js",
@@ -62,6 +62,6 @@
     "synchronization"
   ],
   "author": "Tom Hacohen",
-  "repository": "https://github.com/nikossvnk/etebase-js",
+  "repository": "https://github.com/ciphwren/etebase-js",
   "license": "BSD-3-Clause"
 }

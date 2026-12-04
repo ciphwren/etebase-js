@@ -1,7 +1,7 @@
 name: Release
 
 # Pushing a version tag (e.g. v0.44.1) checks and builds the library, and publishes it as a release:
-# etebase-<version>.tgz and react-native-etebase-<version>.tgz (made by npm pack, with the build in
+# ciphwren-etebase-<version>.tgz and react-native-etebase-<version>.tgz (made by npm pack, with the build in
 # dist/), which npm can install from their URLs, with their checksums. Both packages have the
 # version of the tag.
 on:
@@ -57,7 +57,7 @@ jobs:
           npm pack --pack-destination release
           (cd react-native-etebase && npm ci --no-audit --no-fund && npm pack --pack-destination ../release)
           cd release
-          tar -tzf "etebase-${TAG#v}.tgz" | grep -qx 'package/dist/lib-cjs/Etebase.js'
+          tar -tzf "ciphwren-etebase-${TAG#v}.tgz" | grep -qx 'package/dist/lib-cjs/Etebase.js'
           tar -tzf "react-native-etebase-${TAG#v}.tgz" | grep -qx 'package/dist/Etebase.js'
           for file in *.tgz; do
             sha256sum "$file" > "$file.sha256"
