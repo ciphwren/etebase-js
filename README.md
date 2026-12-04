@@ -21,24 +21,26 @@ contribute to its development!
 # Using Etebase in your project
 
 This repository is the JavaScript/TypeScript library for communication with an
-[Etebase server](https://github.com/nikossvnk/ciphwren-server), which you run yourself.
+[Etebase server](https://github.com/ciphwren/ciphwren-server), which you run yourself.
 
-It isn't published to npm; install it from a [release](https://github.com/nikossvnk/etebase-js/releases)
-instead, which has the library already built (`etebase-<version>.tgz`, with its SHA-256 checksum next to it):
+It isn't published to npm; install it from a [release](https://github.com/ciphwren/etebase-js/releases)
+instead, which has the library already built (`ciphwren-etebase-<version>.tgz`, with its SHA-256 checksum next to it):
 
 ```shell
-npm install https://github.com/nikossvnk/etebase-js/releases/download/v0.44.3/etebase-0.44.3.tgz
+npm install https://github.com/ciphwren/etebase-js/releases/download/v0.44.4/ciphwren-etebase-0.44.4.tgz
 ```
 
 For React Native, also `react-native-etebase` from the same release, which gives etebase React
 Native's sodium and random numbers (import it once, before etebase):
 
 ```shell
-npm install https://github.com/nikossvnk/etebase-js/releases/download/v0.44.3/react-native-etebase-0.44.3.tgz
+npm install https://github.com/ciphwren/etebase-js/releases/download/v0.44.4/react-native-etebase-0.44.4.tgz
 ```
 
-The packages' names are `etebase` and `react-native-etebase`, so they're imported the same way as the
-original ones. A release is made by pushing a version tag (e.g. `v0.44.3`) that matches the version in
+The packages' names are `@ciphwren/etebase` and `react-native-etebase`. Installed from the URL above, npm
+puts the library under its package name, so `import ... from "@ciphwren/etebase"`; to import it as `etebase`
+like the original (as `react-native-etebase` does), install it under that name:
+`npm install etebase@https://github.com/ciphwren/etebase-js/releases/download/v0.44.4/ciphwren-etebase-0.44.4.tgz`. A release is made by pushing a version tag (e.g. `v0.44.4`) that matches the version in
 `package.json` and in `react-native-etebase/package.json`.
 
 The following is a minimal example of how to change the Etebase password. There is no default server,
@@ -60,17 +62,17 @@ If you get build errors complaining about `export = URI;` from urijs then you ne
 
 # Projects that use Etebase
 
-* [Ciphwren Notes](https://github.com/nikossvnk/ciphwren-notes) - end-to-end encrypted notes and
+* [Ciphwren Notes](https://github.com/ciphwren/ciphwren-notes) - end-to-end encrypted notes and
   bookmarks for Android.
-* [Ciphwren Web](https://github.com/nikossvnk/ciphwren-web) - an end-to-end encrypted web client for
+* [Ciphwren Web](https://github.com/ciphwren/ciphwren-web) - an end-to-end encrypted web client for
   contacts, calendars and tasks.
-* [Ciphwren Desktop](https://github.com/nikossvnk/ciphwren-desktop) - notes, calendar, tasks and contacts
+* [Ciphwren Desktop](https://github.com/ciphwren/ciphwren-desktop) - notes, calendar, tasks and contacts
   in one app.
 
 # Building Etebase
 
 ```shell
-git clone https://github.com/nikossvnk/etebase-js
+git clone https://github.com/ciphwren/etebase-js
 cd etebase-js
 npm install
 npm run build
@@ -85,13 +87,11 @@ The build puts an ES module build in `dist/lib`, a CommonJS one in `dist/lib-cjs
 `src/Crypto.test.ts` and `src/Helpers.test.ts` run on their own. `src/Etebase.test.ts` needs an Etebase
 test server (one with `debug = true`, which has the endpoint the tests reset their users with). It
 defaults to `http://localhost:8033`, and can be changed with the environment variable
-`ETEBASE_TEST_API_URL`. The test server image of the [server](https://github.com/nikossvnk/ciphwren-server)
+`ETEBASE_TEST_API_URL`. The test server image of the [server](https://github.com/ciphwren/ciphwren-server)
 is the easiest way to get one:
 
 ```shell
-docker build -t etebase-test-server -f docker/test-server/Dockerfile --build-arg CIPHWREN_VERSION=master \
-  https://github.com/nikossvnk/ciphwren-server.git#master
-docker run -d --rm --name etebase-test -p 127.0.0.1:8033:3735 etebase-test-server
+docker run -d --rm --name etebase-test -p 127.0.0.1:8033:3735 ghcr.io/ciphwren/ciphwren-server/test-server:latest
 
 npm test                                       # all of the tests
 npx jest src/Helpers.test.ts                   # one file

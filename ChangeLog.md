@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased version
 
+## Version 0.44.4 - 2026-12-04
+
+### Changed
+
+- Renamed to `@ciphwren/etebase` (release asset `ciphwren-etebase-<version>.tgz`); the module API is the
+  same, and installing it under the name `etebase` keeps `import ... from "etebase"` working.
+  `react-native-etebase` keeps its name.
+- Moved to github.com/ciphwren; the CI tests run against `ghcr.io/ciphwren/ciphwren-server/test-server`.
+- Based on upstream etebase 0.43.0.
+
 ## Version 0.44.3 - 2026-11-06
 
 ### Fixed
